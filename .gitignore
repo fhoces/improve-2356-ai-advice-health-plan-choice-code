@@ -1,0 +1,4 @@
+__pycache__/
+*.pdf
+inputs/madeup_full/
+inputs/madeup_small/

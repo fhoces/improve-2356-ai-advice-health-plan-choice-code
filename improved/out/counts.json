@@ -1,0 +1,16 @@
+{
+ "2015": {
+  "enrollees_filtered": 30000,
+  "enrollees_with_set": 30000,
+  "dropped_enrolled_plan_not_in_set": 52,
+  "enrollees_estimation": 29815,
+  "rows_estimation": 390338
+ },
+ "2017": {
+  "enrollees_filtered": 28000,
+  "enrollees_with_set": 28000,
+  "dropped_enrolled_plan_not_in_set": 49,
+  "enrollees_estimation": 27472,
+  "rows_estimation": 355786
+ }
+}

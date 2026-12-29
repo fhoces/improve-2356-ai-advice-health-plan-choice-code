@@ -1,0 +1,9 @@
+switch=value	gain_mean	identity_check
+sim_method=expected	gain per person (2015 Sim. - 2017 Act., mean, $): 118.12	PASSED
+n_draws=20	gain per person (2015 Sim. - 2017 Act., mean, $): 116.33	PASSED
+spec=simplified	gain per person (2015 Sim. - 2017 Act., mean, $): 118.06	PASSED
+missing=drop_enrollee	gain per person (2015 Sim. - 2017 Act., mean, $): 109.39	PASSED
+cheapest_over=kept_rows	gain per person (2015 Sim. - 2017 Act., mean, $): 115.93	PASSED
+mlt_sample=all_filtered	gain per person (2015 Sim. - 2017 Act., mean, $): 116.20	PASSED
+hmo_pos=Other	gain per person (2015 Sim. - 2017 Act., mean, $): 117.00	PASSED
+risk_penalty=vendor_column	STOP: risk_penalty is vendor_column but column risk_penalty is not in plan_sets	

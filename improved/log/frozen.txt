@@ -1,0 +1,125 @@
+Frozen note, study 2356, "Managing intelligence: Skilled experts and AI in markets for complex products"
+(Gruber, Handel, Kina, Kolstad; NBER Working Paper 27038, April 2020). Route 3: data private, code of ours from the paper.
+Clock (from `date`, pasted as printed): Tue Dec 29 05:52:21 PST 2026
+
+1. Main number and its place
+- $278 per enrollee: average gain in money left on the table from AI-based decision support. Abstract (PDF page 1);
+  text PDF page 21-22; Table 4 (PDF page 22), row "2015 Sim. - 2017 Act.", column Mean.
+- It is: mean money left on the table of 2017 choices simulated with the 2015 demand estimates, on the 2017 plan sets
+  (row "2017 Error w/ 2015 Sim. demand"), minus the mean of actual 2017 choices (row "2017 Actual").
+- Match rule (batch 9 wording): within 4 percent in levels and the same direction; AND, when the number has one or two digits
+  or the band would also pass a wrong variant or "no effect", it must round to the printed digits. Both conditions hold together.
+  Here no match can be tried: the data are the vendor's (Picwell) and not public. Our code runs only on made-up files.
+  The level sought is 4, mark "our code, never run on the authors' data".
+
+2. What I had already seen of the result before this note
+- From the study's wiki page and the paper: all of Table 4 (means $1,261, $895, $1,173, $895, $365, $278, -$1 and the
+  percentile columns) and all of Table 3 (coefficients and N: 385,883 rows in 2015, 337,198 in 2017), Table 1.
+- Nothing has been run. No code exists yet.
+
+3. Inputs (all private; the build uses made-up files of the same shape)
+The paper describes these records (section 2.2, PDF pages 7-8; section 2.4, PDF pages 12-13):
+- Enrollees, 2015 and 2017 open enrollment (2016 exists and is excluded, footnote 8): age, sex, zip, county, list of drugs,
+  product chosen. File enrollees.csv: year, enrollee_id, age, sex, zip, county, drugs, product_type.
+- Appointments: customer, agent, number and duration of calls, plan enrolled. File appointments.csv: year, enrollee_id,
+  agent_id, n_calls, call_minutes, enrolled_plan_id.
+- Agents: years of experience. File agents.csv: year, agent_id, years_experience.
+- Plan sets, one row per enrollee and plan available to that enrollee: premium, deductible, out-of-pocket maximum,
+  actuarial value, plan type, brand, network breadth, and the vendor's mean and variance of out-of-pocket cost and plan score.
+  File plan_sets.csv: year, enrollee_id, plan_id, carrier, plan_type, monthly_premium, deductible, max_oop,
+  actuarial_value, network_coverage, oop_mean, oop_var, plan_score.
+- The vendor's cost predictions (steps 1 and 2 of section 2.4: a machine learning model of spending, then benefit
+  calculators per plan) are an input of a stated step, not rebuilt: columns oop_mean (E(OOP_kj)) and oop_var of plan_sets.csv.
+  The learning algorithm and the claims database are not named in the paper; nothing of ours depends on them.
+- Enrollee ids are unique within a year only: every merge is on (year, enrollee_id).
+- Made-up files: built by test/make_madeup.py with a fixed seed, sizes as the paper prints them (31,090 and 27,739
+  eligible enrollees; 835 and 732 agents; choice sets of about 12.4 plans, p25 7, p50 13, p75 17, p95 23), plus enrollees that
+  the filters must remove (2016, ages outside 64-90, MA without drug cover, Medigap, Part D), blanks in network_coverage
+  (more in 2017), a few enrolled plans that are not in the enrollee's own set. The generator's true parameters are made-up
+  round numbers with the pattern the paper describes (premium weighted above OOP in "2015", about equal in "2017"); no printed
+  coefficient or printed result is in the generator or in any made-up file.
+
+4. The chain (code/), stated steps and their place
+a. Filters (PDF page 8): years 2015 and 2017 only; 64 <= age <= 90; product_type MA-PD only.
+b. Choice set: the enrollee's own rows in plan_sets for that year (the set "available to each enrollee", PDF page 7).
+   The chosen plan is enrolled_plan_id of appointments; an enrollee whose enrolled plan is not in the own set is dropped and counted.
+c. Variables of equation 6 (PDF page 14) and Table 3 (PDF page 20), money in units of $100:
+   annual premium = 12 x monthly_premium; predicted OOP = oop_mean; deductible; max OOP; risk penalty; actuarial value;
+   network coverage; plan type dummies (HMO base, PPO, Other); brand dummies (Regional carrier base, Aetna, Blue, Humana,
+   Kaiser Permanente, United).
+   Risk penalty: equation 1, r = CEQ - (P + E(OOP)), CARA with gamma = 4.0e-4 for all (footnote 13, PDF page 13).
+d. Conditional logit (type I extreme value error, PDF page 14), estimated by maximum likelihood separately for 2015 and 2017
+   (section 3.3, PDF page 17). Our own Newton-Raphson with analytic gradient and Hessian; standard errors from the inverse Hessian.
+e. Counterfactual (PDF page 17): on the 2017 plan sets and 2017 enrollees, choices under the 2017 estimates and under the 2015
+   estimates.
+f. Money left on the table (choice error, PDF page 27 and page 17): expected total cost of the chosen plan
+   (annual premium + E(OOP)) minus the lowest expected total cost in the enrollee's choice set. The risk penalty is not in it.
+g. Output: mean over enrollees of each row of Table 4 (2015 actual, 2017 actual, 2017 under 2015 estimates, 2017 under 2017
+   estimates) and the differences; the main output is (2017 under 2015 estimates) - (2017 actual).
+
+5. Choices the paper leaves open (one settings file, code/settings.json; default first, then why)
+S1 sim_method: "draws" (one plan drawn per enrollee from the logit probabilities, seed 20170, n_draws 1) | "expected"
+   (probability-weighted choice error). Paper: "we simulate choices" (PDF page 17), no word on draws. Default draws because
+   Table 4's simulated rows have percentiles of exactly $0 (2017 under 2017 estimates: p10 $0; Sim - Act: p50 $0) and
+   Figure 2's text speaks of the share "enrolled" in plans with zero error; both fit discrete draws better. Both readings coded.
+S2 n_draws: 1 (integer; with more, the mean over draws).
+S3 spec: "primary" (Table 3 column 2) | "simplified" (column 1). The text calls column 2 the primary specification (PDF page 18).
+S4 risk_penalty: "normal_approx", r = (gamma/2) x oop_var (CARA certainty equivalent under a normal OOP distribution, from the
+   mean and variance the paper says are observed, PDF page 8) | "vendor_column" (a column of the vendor's penalty, named in
+   settings; stops clearly when absent). The paper uses the vendor's full OOP distribution f(OOP), which is not described.
+S5 missing: "casewise_rows" (drop plan rows with a blank in a model variable; then drop enrollees whose chosen row was dropped
+   or with fewer than two rows; as a standard conditional logit routine does) | "drop_enrollee" (drop the enrollee if any row has a
+   blank). The paper's row counts (Table 3) fall short of enrollees x mean set size, most in 2017, and no rule is printed.
+S6 cheapest_over: "full_set" (lowest cost over all the enrollee's own rows, blanks included: costs are never blank) | "kept_rows".
+S7 mlt_sample: "estimation" (Table 4 means over the enrollees in that year's estimation sample) | "all_filtered" (actual rows
+   over all enrollees after the filters; simulated rows can only use the estimation sample).
+S8 hmo_pos: "HMO" (HMO-POS is an HMO with an option; HMO is the base) | "Other". Table 3 has only HMO, PPO, Other.
+   Local and Regional PPO are PPO; PFFS and Cost are Other (Table 1 lists them as rare).
+S9 brand map: carrier names containing "Aetna", "Blue", "Humana", "Kaiser", "United" map to the five Table 3 brands; all others
+   are "Regional carrier" (base). Our reading of the Table 3 labels.
+S10 age bounds inclusive: 64 and 90 included ("between the ages of 64 and 90").
+S11 unseen category: a plan type or brand present in 2017 and absent from the 2015 estimation stops the run (none in made-up files).
+Not open: annual premium (RealCost combines "annual premiums", PDF page 12; Table 3 "Annual Premium ($100)"); gamma = 4.0e-4.
+
+6. Checks written into code (out/checks.txt), run on any data
+K1 each enrollee in the model has exactly one chosen row, inside the own set, after (year, enrollee_id) merges.
+K2 no year other than 2015 and 2017 in the analysis; ages within bounds; product MA-PD only.
+K3 the Newton-Raphson converged (gradient max below 1e-6) for each year.
+K4 score identity: with expected values, mean choice error of 2017 choices under the 2017 estimates minus the 2017 actual mean is
+   below $1 in absolute value (at the maximum likelihood estimate the predicted sums of premium and OOP equal the chosen sums,
+   so this holds whenever estimation and simulation use the same rows).
+
+7. Tests on made-up files (test/), with the generator's own manifest (true parameters, counts, choice errors computed in the
+   generator from its own arrays). Printed values of the paper are not used in any test.
+T1 counts after filters per year equal the manifest's eligible counts; plan rows in the estimation equal the manifest's.
+T2 K1 to K4 pass.
+T3 each estimated coefficient (both years, primary spec) within 4 standard errors of the generator's true value.
+T4 actual mean choice error, 2015 and 2017, equals the manifest's value computed by the generator (within $0.01).
+T5 the main output with sim_method "expected" is within $40 (full size) or $120 (small size, one tenth) of the manifest's
+   gain computed with the true parameters.
+T6 the main output with "draws" is within $40 (full) or $120 (small) of the "expected" one.
+Planted errors that must each fail at least one test (test/planted.py, in a copy of the run, small size):
+P1 wrong choice set: cheapest plan taken over the county's whole menu instead of the enrollee's own set.
+P2 wrong merge key: appointments joined to plan sets on enrollee_id only (ids repeat across years).
+P3 wrong year's estimates: the 2017 estimates used in place of the 2015 ones for the counterfactual.
+P4 wrong year kept: 2016 records left in the 2015 estimation sample.
+P5 wrong cost definition: monthly premium not annualized in the choice error.
+P6 wrong cost definition: risk penalty added into the choice error.
+P7 wrong aggregation: median in place of mean.
+Run of record: full size, default switches; then each other switch value as a diagnostic, after the default run.
+
+Added Tue Dec 29 05:53:09 PST 2026 (correction of page references only, nothing else changed): the note says "PDF page" for printed page numbers in
+most places. Read every page in sections 1 to 5 as the printed page (PDF page minus one), except "Table 4 (PDF page 22)" and
+"abstract (PDF page 1)", which are PDF pages (Table 4 is printed page 21). The choice error is defined on printed page 29
+(PDF page 30), not 27. Table 3 is printed page 20 (PDF page 21).
+
+Added Tue Dec 29 05:59:47 PST 2026 (record, no frozen choice changed): after the first small trial run, two settings of the made-up generator were
+changed to bring the files closer to the paper's description (county menu size, so the mean set is nearer 12.4; the age draw,
+so that ages 64 appear and the inclusive bound is exercised). Neither touches the pipeline, a switch or a test; the generator
+has no printed result to aim at. All recorded outputs come from the files after these changes.
+
+Added at the second check, Tue Dec 29 06:11:48 PST 2026 (by the checker; no frozen choice of the chain changed): the generator used printed counts
+(31,090 and 27,739 enrollees, 835 and 732 agents, 55.3% female, 22% several calls) and true parameters shaped on Table 3,
+column 2. Replaced by round sizes (30,000 and 28,000; 800 and 700) and own parameters; gzip time stamp set to 0. Test T7
+(test/oracle.py, second code path) and plants P8 and P9 added. Two fixed choices listed in code/settings.json
+(enrolled_not_in_set, simulation_rows). All outputs in out/ come from the new files.

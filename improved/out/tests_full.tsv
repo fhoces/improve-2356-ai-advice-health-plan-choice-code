@@ -1,0 +1,10 @@
+PASSED	T1 counts 2015 (filtered, estimation enrollees, rows)	got (30000, 29815, 390338) want (30000, 29815, 390338)
+PASSED	T1 counts 2017 (filtered, estimation enrollees, rows)	got (28000, 27472, 355786) want (28000, 27472, 355786)
+PASSED	T2 checks K1-K4 pass	all passed
+PASSED	T3 coefficients 2015 within 4 SE of truth	largest |z| 1.45
+PASSED	T3 coefficients 2017 within 4 SE of truth	largest |z| 1.04
+PASSED	T4 actual mean choice error 2015	got 541.75 want 541.75
+PASSED	T4 actual mean choice error 2017	got 419.83 want 419.83
+PASSED	T5 gain (expected) vs generator's true gain	got 118.12 want 115.90 tol 40.0
+PASSED	T6 gain (draws) vs gain (expected)	draws 115.93 expected 118.12 tol 40.0
+PASSED	T7 gain (expected) vs second code path test/oracle.py	got 118.12 oracle 118.12

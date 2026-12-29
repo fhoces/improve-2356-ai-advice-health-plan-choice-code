@@ -1,0 +1,23 @@
+{
+  "_note": "Every open choice of the build, with its place in the paper (NBER Working Paper 27038, April 2020; printed pages). Defaults frozen in log/frozen.txt before any run.",
+  "years": {"value": [2015, 2017], "place": "footnote 8, page 7: 2016 excluded"},
+  "age_min": {"value": 64, "place": "page 8: ages 64 to 90 at enrollment; S10 bounds inclusive"},
+  "age_max": {"value": 90, "place": "page 8"},
+  "product": {"value": "MA-PD", "place": "page 8: only people who enrolled in an MA plan that covers drugs"},
+  "gamma": {"value": 0.0004, "place": "footnote 13, page 12; page 14"},
+  "premium_months": {"value": 12, "place": "page 12: RealCost combines annual premiums; Table 3: Annual Premium ($100)"},
+  "money_unit": {"value": 100, "place": "Table 3, page 20: money variables in $100"},
+  "sim_method": {"value": "draws", "options": ["draws", "expected"], "place": "S1, page 17: 'we simulate choices', method not stated"},
+  "n_draws": {"value": 1, "place": "S2, not stated"},
+  "seed": {"value": 20170, "place": "ours"},
+  "spec": {"value": "primary", "options": ["primary", "simplified"], "place": "S3, page 18: column 2 is the primary specification"},
+  "risk_penalty": {"value": "normal_approx", "options": ["normal_approx", "vendor_column"], "place": "S4, equation 1, page 13; mean and variance of OOP observed, page 8"},
+  "risk_penalty_column": {"value": "risk_penalty", "place": "S4, used only with vendor_column"},
+  "missing": {"value": "casewise_rows", "options": ["casewise_rows", "drop_enrollee"], "place": "S5, Table 3 row counts, page 20; no rule printed"},
+  "cheapest_over": {"value": "full_set", "options": ["full_set", "kept_rows"], "place": "S6, page 29: lowest cost plan in their choice set"},
+  "mlt_sample": {"value": "estimation", "options": ["estimation", "all_filtered"], "place": "S7, Table 4 'full sample', page 21"},
+  "hmo_pos": {"value": "HMO", "options": ["HMO", "Other"], "place": "S8, Table 3 plan types HMO, PPO, Other; Table 1 types, page 9"},
+  "enrolled_not_in_set": {"value": "drop", "options": ["drop"], "place": "fixed in the code (added at the second check): not stated in the paper; an enrollee whose enrolled plan is not among the own plan rows is dropped and counted in out/counts.json"},
+  "simulation_rows": {"value": "kept_rows", "options": ["kept_rows"], "place": "fixed in the code (added at the second check): not stated; simulated choices are made among the rows kept for the estimation (S5), while the cheapest plan follows cheapest_over"},
+  "brand_keys": {"value": {"Aetna": "Aetna", "Blue": "Blue", "Humana": "Humana", "Kaiser": "Kaiser", "United": "United"}, "place": "S9, Table 3 brands; all other carriers are the base 'Regional carrier'"}
+}

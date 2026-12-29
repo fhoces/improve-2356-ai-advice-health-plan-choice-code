@@ -1,0 +1,31 @@
+{
+ "seed": 2356,
+ "scale": 1.0,
+ "gamma": 0.0004,
+ "years": {
+  "2015": {
+   "enrollees_eligible": 30000,
+   "bad_enrolled_plan": 52,
+   "enrollees_estimation": 29815,
+   "rows_estimation": 390338,
+   "actual_mean_error": 541.746384705685
+  },
+  "2016": {
+   "enrollees_eligible": 9000,
+   "bad_enrolled_plan": 14,
+   "enrollees_estimation": 8863,
+   "rows_estimation": 114603,
+   "actual_mean_error": 475.5732494640641
+  },
+  "2017": {
+   "enrollees_eligible": 28000,
+   "bad_enrolled_plan": 49,
+   "enrollees_estimation": 27472,
+   "rows_estimation": 355786,
+   "actual_mean_error": 419.8325757134537
+  }
+ },
+ "sim2017_true2015_mean_error": 535.7351538933634,
+ "sim2017_true2017_mean_error": 417.6221074507679,
+ "gain_true": 115.90257817990971
+}

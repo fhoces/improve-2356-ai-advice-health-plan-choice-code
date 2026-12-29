@@ -1,0 +1,7 @@
+PASSED	K1 one chosen row per enrollee and no duplicate rows (duplicates + several chosen)	got 0	want 0
+PASSED	K2 years in analysis	got [2015, 2017]	want [2015, 2017]
+PASSED	K2 age range in analysis	got [64, 90]	want [64, 90]
+PASSED	K2 products in analysis	got ['MA-PD']	want ['MA-PD']
+PASSED	K3 logit converged 2015 (max gradient)	got 2.496511612274296e-09	want 1e-06
+PASSED	K3 logit converged 2017 (max gradient)	got 9.002409928626776e-11	want 1e-06
+PASSED	K4 score identity: 2017 expected sim under 2017 estimates minus actual ($)	got -1.1368683772161603e-13	want 1.0

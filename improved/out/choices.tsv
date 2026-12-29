@@ -1,0 +1,21 @@
+switch	value_used	options	place_in_paper
+years	[2015, 2017]	""	footnote 8, page 7: 2016 excluded
+age_min	64	""	page 8: ages 64 to 90 at enrollment; S10 bounds inclusive
+age_max	90	""	page 8
+product	"MA-PD"	""	page 8: only people who enrolled in an MA plan that covers drugs
+gamma	0.0004	""	footnote 13, page 12; page 14
+premium_months	12	""	page 12: RealCost combines annual premiums; Table 3: Annual Premium ($100)
+money_unit	100	""	Table 3, page 20: money variables in $100
+sim_method	"draws"	["draws", "expected"]	S1, page 17: 'we simulate choices', method not stated
+n_draws	1	""	S2, not stated
+seed	20170	""	ours
+spec	"primary"	["primary", "simplified"]	S3, page 18: column 2 is the primary specification
+risk_penalty	"normal_approx"	["normal_approx", "vendor_column"]	S4, equation 1, page 13; mean and variance of OOP observed, page 8
+risk_penalty_column	"risk_penalty"	""	S4, used only with vendor_column
+missing	"casewise_rows"	["casewise_rows", "drop_enrollee"]	S5, Table 3 row counts, page 20; no rule printed
+cheapest_over	"full_set"	["full_set", "kept_rows"]	S6, page 29: lowest cost plan in their choice set
+mlt_sample	"estimation"	["estimation", "all_filtered"]	S7, Table 4 'full sample', page 21
+hmo_pos	"HMO"	["HMO", "Other"]	S8, Table 3 plan types HMO, PPO, Other; Table 1 types, page 9
+enrolled_not_in_set	"drop"	["drop"]	fixed in the code (added at the second check): not stated in the paper; an enrollee whose enrolled plan is not among the own plan rows is dropped and counted in out/counts.json
+simulation_rows	"kept_rows"	["kept_rows"]	fixed in the code (added at the second check): not stated; simulated choices are made among the rows kept for the estimation (S5), while the cheapest plan follows cheapest_over
+brand_keys	{"Aetna": "Aetna", "Blue": "Blue", "Humana": "Humana", "Kaiser": "Kaiser", "United": "United"}	""	S9, Table 3 brands; all other carriers are the base 'Regional carrier'

@@ -1,0 +1,2 @@
+gain per person (2015 Sim. - 2017 Act., mean, $): 115.93
+our code, never run on the authors' data

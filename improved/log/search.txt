@@ -1,0 +1,12 @@
+Route 1 search for materials published since the score (2026-12-29), 9 requests:
+1 Crossref, title query: NBER report 10.3386/w27038 and the SSRN posting only; no journal article.
+2-3 gh search repos (title words; author surnames): nothing.
+4 tools/datacite_search.py 2356: 0 candidates.
+5 OpenAlex title search: the NBER working paper only (3 locations).
+6 openICPSR title search: server error 500, search not done.
+7 Web search (title, authors, journal, replication; SSRN and LinkedIn excluded): no replication package; Handel's page says forthcoming in RAND Journal of Economics, Kolstad's page says revise and resubmit.
+8 Crossref, retitled version "Skilled experts and decision support": nothing new.
+9 benjaminhandel.com/papers: links /s/Manuscript_GHKK_DecisionSupport.pdf (May 2021 manuscript) and no data or code beside it.
+Earlier short reading (scoring/test-2356/short-report.md) had read that manuscript and the April 2021 draft on jkolstad.org: same $278, no code or data ("Data and Code" links stand beside other papers of Kolstad, none beside this one).
+Result: no package of the authors. Version used for the build: NBER Working Paper 27038, April 2020 (the version scored).
+For the browser: openICPSR search (500 to the script); Harvard Dataverse (down until about 4 January).
