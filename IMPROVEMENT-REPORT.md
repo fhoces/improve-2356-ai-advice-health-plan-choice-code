@@ -5,14 +5,14 @@
 | Study | Managing Intelligence: Skilled Experts and AI in Markets for Complex Products |
 | Authors | Jonathan Gruber, Benjamin R. Handel, Samuel H. Kina and Jonathan T. Kolstad, 2020 |
 | Version used | NBER Working Paper 27038, April 2020, https://www.nber.org/papers/w27038 |
-| Census score before | 3 of 7: method described in detail from the data to the main number; no code or data published |
-| Census score after | 4 of 7: the full chain from the records the paper describes to the main number is written as code and tested on made-up files; the data are not public; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail from the data to the main number; no code or data published |
+| Census score after | 3 of 6: the full chain from the records the paper describes to the main number is written as code and tested on made-up files; the data are not public; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5 (build and second check), under the census project's improvement protocol |
 | Cost | 6.24 dollars at API list prices: 3.02 for the searches, the code and its checks and 3.22 for the second check and this repository |
 
 ## 1. Summary
-The authors published no code and no data, and the data belong to the firm that made the AI tool. This improvement adds code, written from the paper, that runs from the records the paper describes (enrollees, plan sets with the firm's predicted out-of-pocket costs, agents) through the choice model of equation 6 and the counterfactual of section 3.3 to the gain per person of Table 4. The code is tested on made-up files of the same shape, with nine planted errors that the tests catch; it has never been run on the authors' data, so the score rises to 4 and not higher.
+The authors published no code and no data, and the data belong to the firm that made the AI tool. This improvement adds code, written from the paper, that runs from the records the paper describes (enrollees, plan sets with the firm's predicted out-of-pocket costs, agents) through the choice model of equation 6 and the counterfactual of section 3.3 to the gain per person of Table 4. The code is tested on made-up files of the same shape, with nine planted errors that the tests catch; it has never been run on the authors' data, so the score rises to 3 and not higher.
 
 ## 2. What the authors published
 The paper only. No code, data, appendix file or availability statement. Places searched on 29 December 2026: Crossref (two title queries: the NBER report and an SSRN posting, no journal article), GitHub repository search (two queries, nothing), DataCite (nothing), OpenAlex (the working paper only), openICPSR (server error, search not done), Harvard Dataverse (down, not searched), a web search (no replication package; one author's page lists the paper as forthcoming in the RAND Journal of Economics, another as revise and resubmit), and the paper list of one author (a May 2021 manuscript with the same $278, with no data or code beside it). An earlier reading for the census had also found an April 2021 draft on another author's page, with "Data and Code" links beside other papers and none beside this one.
